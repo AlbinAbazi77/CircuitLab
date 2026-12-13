@@ -1,0 +1,30 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#172a43"/><stop offset="1" stop-color="#091321"/></linearGradient></defs>
+<rect width="1000" height="430" rx="22" fill="url(#bg)"/>
+<text x="500" y="42" fill="#55baff" font-size="25" font-family="Arial" text-anchor="middle" font-weight="bold">ARDUINO TRAFFIC LIGHT CIRCUIT</text>
+<rect x="65" y="130" width="390" height="220" rx="20" fill="#0755a5" stroke="#5abaff" stroke-width="4"/>
+<text x="260" y="220" fill="white" font-size="38" font-family="Arial" text-anchor="middle" font-weight="bold">ARDUINO</text>
+<text x="260" y="260" fill="#b9e6ff" font-size="25" font-family="Arial" text-anchor="middle">UNO</text>
+<rect x="555" y="145" width="365" height="190" rx="12" fill="#e7e9e9"/>
+<path d="M575 180 H900 M575 310 H900" stroke="#e53935" stroke-width="4"/>
+<path d="M575 195 H900 M575 325 H900" stroke="#1689ef" stroke-width="4"/>
+<g stroke="#333" stroke-width="5">
+<path d="M650 135 V235 M750 135 V235 M850 135 V235"/>
+</g>
+<g stroke="#333" stroke-width="7">
+<path d="M650 235 V310 M750 235 V310 M850 235 V310"/>
+</g>
+<g>
+<circle cx="650" cy="115" r="24" fill="#ff3038" stroke="#ff9b9b" stroke-width="4"/>
+<circle cx="750" cy="115" r="24" fill="#facc15" stroke="#fff0a0" stroke-width="4"/>
+<circle cx="850" cy="115" r="24" fill="#22c55e" stroke="#a5ffc0" stroke-width="4"/>
+</g>
+<g font-family="Arial" font-size="20" text-anchor="middle" fill="white">
+<text x="650" y="390">RED</text><text x="750" y="390">YELLOW</text><text x="850" y="390">GREEN</text>
+</g>
+<g stroke-width="5" fill="none">
+<path d="M455 190 H520 V235 H650" stroke="#ff3038"/>
+<path d="M455 225 H535 V250 H750" stroke="#facc15"/>
+<path d="M455 260 H550 V265 H850" stroke="#22c55e"/>
+</g>
+</svg>

@@ -1,0 +1,2316 @@
+
+.editor-page {
+  min-height: 100vh;
+  background: #080d18;
+  color: #edf3fc;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.editor-header {
+  min-height: 76px;
+  padding: 12px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #263449;
+  background: #0d1523;
+}
+
+.editor-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  font-size: 21px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.editor-brand > span:last-child {
+  color: #5598ff;
+}
+
+.editor-brand-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #317df0;
+  color: white;
+}
+
+.editor-project-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.editor-project-name input {
+  width: 180px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.editor-project-name small {
+  color: #8292a8;
+  font-size: 10px;
+}
+
+.editor-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.editor-secondary-btn,
+.simulate-btn,
+.stop-btn {
+  padding: 10px 13px;
+  border: 1px solid #34455f;
+  border-radius: 7px;
+  background: #142137;
+  color: #dce8f8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.editor-secondary-btn:hover {
+  background: #20334e;
+}
+
+.simulate-btn {
+  border-color: #25875d;
+  background: #25875d;
+  color: white;
+}
+
+.stop-btn {
+  border-color: #a63c49;
+  background: #a63c49;
+  color: white;
+}
+
+.editor-toolbar {
+  height: 48px;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #25344a;
+  background: #101a2a;
+}
+
+.editor-toolbar > span {
+  color: #8d9db4;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.editor-toolbar > div {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.editor-toolbar a {
+  color: #9db2cf;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.connection-status {
+  color: #a4b5c9;
+  font-size: 10px;
+}
+
+.connection-status i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #3bd59b;
+}
+
+.editor-layout {
+  min-height: calc(100vh - 124px);
+  display: grid;
+  grid-template-columns: 245px minmax(300px, 1fr) 245px;
+}
+
+.editor-sidebar,
+.properties-sidebar {
+  padding: 21px 15px;
+  background: #101a2a;
+}
+
+.editor-sidebar {
+  border-right: 1px solid #28374d;
+}
+
+.properties-sidebar {
+  border-left: 1px solid #28374d;
+}
+
+.sidebar-heading,
+.properties-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-heading h2,
+.properties-heading h2 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.sidebar-heading > span,
+.properties-heading > span {
+  color: #83a0c6;
+  font-size: 12px;
+}
+
+.component-search {
+  height: 38px;
+  margin: 20px 0;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #30415a;
+  border-radius: 7px;
+  background: #0b1422;
+  color: #86a4cc;
+}
+
+.component-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 11px;
+}
+
+.component-search input::placeholder {
+  color: #75869f;
+}
+
+.library-label,
+.property-label {
+  color: #8294ae;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+}
+
+.library-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.library-component {
+  min-width: 0;
+  padding: 10px 7px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: grab;
+  transition: 0.15s;
+}
+
+.library-component:hover {
+  border-color: #335a8e;
+  background: #192a41;
+}
+
+.library-component:active {
+  cursor: grabbing;
+}
+
+.library-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #1b3558;
+  color: #79b1ff;
+  font-size: 19px;
+}
+
+.icon-LED {
+  color: #ff7474;
+}
+
+.icon-Resistor {
+  color: #f4bd62;
+}
+
+.icon-DC-Motor {
+  color: #66d7b0;
+}
+
+.library-info {
+  min-width: 0;
+}
+
+.library-info strong,
+.library-info small {
+  display: block;
+}
+
+.library-info strong {
+  font-size: 10px;
+}
+
+.library-info small {
+  margin-top: 5px;
+  color: #8595ac;
+  font-size: 9px;
+}
+
+.library-add {
+  margin-left: auto;
+  color: #65a5ff;
+  font-size: 19px;
+}
+
+.sidebar-tip {
+  display: flex;
+  gap: 10px;
+  margin-top: 35px;
+  padding: 13px 10px;
+  border: 1px solid #29466c;
+  border-radius: 8px;
+  background: #14243b;
+}
+
+.sidebar-tip > span {
+  color: #75adff;
+}
+
+.sidebar-tip strong {
+  font-size: 10px;
+}
+
+.sidebar-tip p {
+  margin: 5px 0 0;
+  color: #9bacc1;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.workspace-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0b1421;
+}
+
+.workspace-toolbar {
+  min-height: 65px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #27374e;
+}
+
+.workspace-toolbar strong,
+.workspace-toolbar small {
+  display: block;
+}
+
+.workspace-toolbar strong {
+  font-size: 12px;
+}
+
+.workspace-toolbar small {
+  margin-top: 5px;
+  color: #899bb3;
+  font-size: 10px;
+}
+
+.workspace-toolbar button {
+  padding: 8px 10px;
+  border: 1px solid #35465f;
+  border-radius: 6px;
+  background: transparent;
+  color: #aebdd1;
+  font-size: 10px;
+}
+
+.workspace-toolbar button:hover {
+  background: #1a2b43;
+}
+
+.workspace-canvas {
+  position: relative;
+  min-height: 570px;
+  flex: 1;
+  overflow: hidden;
+  background: #0c1726;
+}
+
+.canvas-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(#344a67 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.65;
+}
+
+.breadboard-visual {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(72%, 540px);
+  min-width: 270px;
+  height: 230px;
+  transform: translate(-50%, -50%);
+  padding: 17px 14px;
+  border: 2px solid #b8c5d0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f2f4f5, #dce3e9);
+  box-shadow: 0 15px 35px #0006;
+  pointer-events: none;
+}
+
+.breadboard-brand {
+  color: #586778;
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.breadboard-rail {
+  height: 2px;
+  margin: 11px 0;
+  border-radius: 5px;
+}
+
+.rail-red {
+  background: #e35b61;
+}
+
+.rail-blue {
+  background: #5285c7;
+}
+
+.breadboard-holes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.breadboard-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.breadboard-row span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8996a4;
+  box-shadow: inset 0 1px 2px #39434f;
+}
+
+.breadboard-gap {
+  height: 17px;
+  margin: 12px 0;
+  border-top: 1px solid #bdc7d0;
+  border-bottom: 1px solid #bdc7d0;
+}
+
+.placed-component {
+  position: absolute;
+  z-index: 3;
+  min-width: 80px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #4a79b5;
+  border-radius: 8px;
+  background: #142a47;
+  color: white;
+  cursor: grab;
+  box-shadow: 0 5px 15px #0006;
+  user-select: none;
+}
+
+.placed-component:active {
+  cursor: grabbing;
+}
+
+.component-selected {
+  border: 2px solid #61a6ff;
+  box-shadow: 0 0 0 3px #428cff30, 0 7px 18px #0007;
+}
+
+.placed-symbol {
+  font-size: 24px;
+  color: #77b5ff;
+}
+
+.placed-LED .placed-symbol {
+  color: #ff6868;
+  text-shadow: 0 0 12px #ff4d4d88;
+}
+
+.placed-Resistor .placed-symbol {
+  color: #f2bd67;
+}
+
+.placed-component strong {
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.placed-component small {
+  color: #a9bed8;
+  font-size: 9px;
+}
+
+.empty-workspace {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 250px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.empty-workspace-icon {
+  width: 45px;
+  height: 45px;
+  margin: 0 auto 13px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #355d8d;
+  border-radius: 12px;
+  background: #172a43;
+  color: #78b2ff;
+  font-size: 25px;
+}
+
+.empty-workspace h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.empty-workspace p {
+  color: #8fa1b9;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.simulation-message {
+  position: absolute;
+  z-index: 5;
+  bottom: 20px;
+  left: 20px;
+  padding: 12px 15px;
+  border: 1px solid #278d65;
+  border-radius: 8px;
+  background: #103326;
+  color: #71e3b1;
+  font-size: 11px;
+}
+
+.simulation-message small {
+  display: block;
+  margin-top: 5px;
+  color: #b0d8c6;
+  font-size: 9px;
+}
+
+.workspace-footer {
+  min-height: 35px;
+  padding: 10px 17px;
+  display: flex;
+  justify-content: space-between;
+  color: #8394aa;
+  font-size: 9px;
+  border-top: 1px solid #27374e;
+}
+
+.properties-heading {
+  padding-bottom: 19px;
+  border-bottom: 1px solid #293950;
+}
+
+.no-selection {
+  padding: 65px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.no-selection > span {
+  margin-bottom: 16px;
+  color: #6caaff;
+  font-size: 35px;
+}
+
+.no-selection strong {
+  font-size: 11px;
+}
+
+.no-selection p {
+  color: #899bb2;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.property-content {
+  padding-top: 20px;
+}
+
+.property-preview {
+  height: 95px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #2e496a;
+  border-radius: 9px;
+  background: #14243a;
+}
+
+.property-preview span {
+  color: #75adff;
+  font-size: 38px;
+}
+
+.property-content .property-label {
+  margin: 21px 0 9px;
+}
+
+.property-name {
+  font-size: 13px;
+}
+
+.property-input {
+  width: 100%;
+  height: 37px;
+  padding: 0 10px;
+  border: 1px solid #354a66;
+  border-radius: 6px;
+  outline: none;
+  background: #0b1524;
+  color: white;
+  font-size: 11px;
+}
+
+.property-input:focus {
+  border-color: #5497f2;
+}
+
+.property-divider {
+  height: 1px;
+  margin-top: 20px;
+  background: #2a3a50;
+}
+
+.position-values {
+  display: flex;
+  justify-content: space-between;
+  color: #a5b7cd;
+  font-size: 10px;
+}
+
+.delete-component {
+  width: 100%;
+  margin-top: 35px;
+  padding: 10px;
+  border: 1px solid #813d4b;
+  border-radius: 6px;
+  background: #381c28;
+  color: #ff929c;
+  font-size: 10px;
+}
+
+.delete-component:hover {
+  background: #572532;
+}
+
+@media (max-width: 1000px) {
+  .editor-layout {
+    grid-template-columns: 205px minmax(250px, 1fr);
+  }
+
+  .properties-sidebar {
+    grid-column: 1 / -1;
+    border-top: 1px solid #28374d;
+    border-left: none;
+  }
+
+  .property-content {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 650px) {
+  .editor-header {
+    flex-wrap: wrap;
+  }
+
+  .editor-project-name {
+    display: none;
+  }
+
+  .editor-header-actions {
+    gap: 5px;
+  }
+
+  .editor-header-actions button {
+    padding: 9px;
+    font-size: 9px;
+  }
+
+  .editor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-sidebar {
+    border-right: none;
+    border-bottom: 1px solid #28374d;
+  }
+
+  .library-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sidebar-tip {
+    margin-top: 15px;
+  }
+
+  .workspace-canvas {
+    min-height: 480px;
+  }
+
+  .editor-toolbar {
+    padding: 0 12px;
+  }
+
+  .editor-toolbar > div {
+    gap: 10px;
+  }
+
+  .breadboard-visual {
+    width: 82%;
+  }
+}
+
+/* WIRE CONNECTIONS */
+
+.workspace-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.workspace-tools button {
+  padding: 8px 9px;
+  border: 1px solid #35465f;
+  border-radius: 6px;
+  background: #142137;
+  color: #c5d5e9;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.workspace-tools button:hover {
+  background: #233a59;
+}
+
+.workspace-tools button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.workspace-tools button.connect-active {
+  border-color: #269c72;
+  background: #174b3b;
+  color: #7df0c1;
+}
+
+.wiring-mode {
+  cursor: crosshair;
+}
+
+.wiring-mode .placed-component {
+  cursor: crosshair;
+}
+
+.connection-first {
+  border: 2px solid #39d69b !important;
+  box-shadow: 0 0 0 5px #39d69b35, 0 0 20px #39d69b88 !important;
+}
+
+.wire-layer {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.circuit-wire {
+  filter: drop-shadow(0 2px 3px #0008);
+}
+
+.wire-color-toolbar {
+  min-height: 42px;
+  padding: 7px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #293950;
+  background: #101a2a;
+}
+
+.wire-color-toolbar > span:first-child {
+  margin-right: 4px;
+  color: #899bb2;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.wire-color-option {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.wire-color-selected {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.wire-count {
+  margin-left: auto;
+  color: #9aacc3;
+  font-size: 9px;
+}
+
+.wiring-instructions {
+  position: absolute;
+  z-index: 6;
+  top: 15px;
+  left: 50%;
+  min-width: 200px;
+  padding: 11px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transform: translateX(-50%);
+  border: 1px solid #298b6c;
+  border-radius: 8px;
+  background: #12392f;
+  box-shadow: 0 5px 20px #0005;
+}
+
+.wiring-instructions strong {
+  color: #77e5b9;
+  font-size: 11px;
+}
+
+.wiring-instructions span {
+  color: #b5d9cd;
+  font-size: 9px;
+}
+
+@media (max-width: 650px) {
+  .workspace-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workspace-tools {
+    width: 100%;
+  }
+
+  .wire-color-toolbar {
+    gap: 8px;
+  }
+}
+
+/* ELECTRICAL TERMINALS */
+
+.placed-component {
+  min-width: 110px;
+  min-height: 105px;
+  padding-bottom: 22px;
+  z-index: 3;
+}
+
+.terminal-row {
+  position: absolute;
+  bottom: -12px;
+  left: 9px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.terminal-pin {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #d9e5f4;
+  border-radius: 50%;
+  background: #e5a83e;
+  color: #182235;
+  font-size: 6px;
+  font-weight: 900;
+  cursor: crosshair;
+  box-shadow: 0 2px 5px #0008;
+}
+
+.terminal-pin:hover {
+  transform: scale(1.2);
+  background: #fff;
+}
+
+.terminal-active {
+  border-color: white;
+  background: #27d99b;
+  box-shadow: 0 0 0 4px #27d99b55;
+  transform: scale(1.2);
+}
+
+.terminal-properties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.terminal-properties span {
+  padding: 6px 9px;
+  border: 1px solid #365272;
+  border-radius: 5px;
+  background: #182a41;
+  color: #a9ceff;
+  font-size: 9px;
+}
+
+.wiring-mode .terminal-pin {
+  animation: terminal-pulse 1s infinite alternate;
+}
+
+@keyframes terminal-pulse {
+  from {
+    box-shadow: 0 0 0 1px #56a1ff33;
+  }
+
+  to {
+    box-shadow: 0 0 0 5px #56a1ff55;
+  }
+}
+
+@media (max-width: 650px) {
+  .placed-component {
+    min-width: 110px;
+  }
+}
+
+/* SIMULATION ENGINE RESULTS */
+
+.simulation-results {
+  padding: 16px 19px;
+  border-top: 1px solid #33445c;
+  background: #101a2a;
+}
+
+.simulation-success {
+  border-left: 4px solid #32c995;
+}
+
+.simulation-error {
+  border-left: 4px solid #ed626e;
+}
+
+.simulation-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.simulation-results-header strong {
+  font-size: 12px;
+}
+
+.simulation-success .simulation-results-header strong {
+  color: #48d9a6;
+}
+
+.simulation-error .simulation-results-header strong {
+  color: #ff858d;
+}
+
+.simulation-results-header button {
+  padding: 6px 10px;
+  border: 1px solid #3a4e68;
+  border-radius: 5px;
+  background: #17263b;
+  color: #bdcce0;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.simulation-results > p {
+  color: #bdcce0;
+  font-size: 11px;
+}
+
+.simulation-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.simulation-metrics > div {
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border: 1px solid #30455e;
+  border-radius: 7px;
+  background: #14243a;
+}
+
+.simulation-metrics small {
+  color: #91a5bf;
+  font-size: 9px;
+}
+
+.simulation-metrics strong {
+  color: #e9f2ff;
+  font-size: 16px;
+}
+
+.simulation-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 18px;
+}
+
+.simulation-details span {
+  color: #8fd9bc;
+  font-size: 9px;
+}
+
+@media (max-width: 500px) {
+  .simulation-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   REALISTIC ELECTRONIC COMPONENTS
+========================================= */
+
+/* COMMON COMPONENT STYLE */
+
+.placed-component {
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  min-width: 110px;
+  min-height: 105px;
+  padding: 8px 5px 22px;
+}
+
+.placed-component.component-selected {
+  border: 1px solid #61a6ff;
+  border-radius: 8px;
+  background: #61a6ff12;
+  box-shadow: 0 0 0 3px #428cff30;
+}
+
+.placed-component strong {
+  color: #dce8f8;
+  font-size: 9px;
+  text-shadow: 0 2px 4px #000;
+}
+
+.placed-component small {
+  color: #a9bed8;
+  font-size: 8px;
+  text-shadow: 0 2px 4px #000;
+}
+
+.placed-symbol {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 58px;
+  font-size: 0;
+  color: transparent;
+}
+
+/* =========================================
+   RESISTOR
+========================================= */
+
+.placed-Resistor .placed-symbol {
+  width: 85px;
+  height: 25px;
+  margin-top: 15px;
+  border-radius: 3px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 12%,
+      #754a27 12% 19%,
+      transparent 19% 34%,
+      #b83e27 34% 41%,
+      transparent 41% 55%,
+      #d8ae36 55% 62%,
+      transparent 62% 78%,
+      #754a27 78% 85%,
+      transparent 85%
+    ),
+    linear-gradient(180deg, #f2dfae, #c5a46c 45%, #e8d19a);
+  border: 1px solid #9e8055;
+  box-shadow: inset 0 2px 3px #fff8, 0 3px 6px #0008;
+}
+
+.placed-Resistor .placed-symbol::before,
+.placed-Resistor .placed-symbol::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  width: 24px;
+  height: 3px;
+  background: linear-gradient(#d8dce0, #727b83);
+}
+
+.placed-Resistor .placed-symbol::before {
+  right: 100%;
+}
+
+.placed-Resistor .placed-symbol::after {
+  left: 100%;
+}
+
+/* =========================================
+   LED
+========================================= */
+
+.placed-LED .placed-symbol {
+  width: 43px;
+  height: 43px;
+  margin-top: 4px;
+  border-radius: 50% 50% 42% 42%;
+  background:
+    radial-gradient(circle at 35% 25%, #ffb7b7, #f34b4b 45%, #8d151d 100%);
+  border: 2px solid #a92c35;
+  box-shadow:
+    inset 0 -5px 8px #5e1119,
+    inset 0 3px 5px #ffffff70,
+    0 3px 8px #0008;
+}
+
+.placed-LED .placed-symbol::before,
+.placed-LED .placed-symbol::after {
+  content: "";
+  position: absolute;
+  top: 38px;
+  width: 3px;
+  height: 25px;
+  background: linear-gradient(90deg, #777, #e4e4e4, #777);
+}
+
+.placed-LED .placed-symbol::before {
+  left: 11px;
+}
+
+.placed-LED .placed-symbol::after {
+  right: 11px;
+}
+
+.workspace-canvas:has(.simulation-message) .placed-LED .placed-symbol {
+  box-shadow:
+    inset 0 -5px 8px #5e1119,
+    inset 0 3px 5px #ffffffaa,
+    0 0 12px 5px #ff3333,
+    0 0 30px 12px #ff252577,
+    0 0 55px 18px #ff252533;
+  animation: led-glow 1s infinite alternate;
+}
+
+@keyframes led-glow {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.5);
+  }
+}
+
+/* =========================================
+   ARDUINO UNO
+========================================= */
+
+.placed-Arduino-Uno {
+  width: 155px;
+  min-width: 155px;
+  height: 135px;
+  border-radius: 10px;
+  border: 2px solid #176f9b;
+  background:
+    radial-gradient(circle at 15% 15%, #368fba 0 2px, transparent 3px),
+    linear-gradient(135deg, #1683a5, #075071 65%, #073a55);
+  box-shadow:
+    inset 0 0 12px #ffffff20,
+    0 7px 14px #0009;
+}
+
+.placed-Arduino-Uno .placed-symbol {
+  width: 85px;
+  height: 55px;
+  border: 3px solid #202b35;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 44%, #18232d 45% 55%, transparent 56%),
+    linear-gradient(135deg, #d2d5d5, #606b75);
+  box-shadow: inset 0 0 8px #0008, 0 2px 5px #0008;
+}
+
+.placed-Arduino-Uno .placed-symbol::before {
+  content: "UNO";
+  position: absolute;
+  color: #e6e6e6;
+  font-size: 10px;
+  font-weight: 900;
+  text-shadow: 0 1px 2px #000;
+}
+
+.placed-Arduino-Uno .placed-symbol::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: -42px;
+  width: 27px;
+  height: 35px;
+  border: 3px solid #8b969d;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #303b43, #a9b2b8, #39434b);
+}
+
+.placed-Arduino-Uno strong {
+  color: white;
+  font-size: 10px;
+}
+
+/* =========================================
+   PUSH BUTTON
+========================================= */
+
+.placed-Push-Button .placed-symbol {
+  width: 48px;
+  height: 42px;
+  margin-top: 5px;
+  border: 3px solid #252b32;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #dce0e4, #747e87);
+  box-shadow: 0 4px 5px #0008;
+}
+
+.placed-Push-Button .placed-symbol::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border: 2px solid #8f1722;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #f65c62, #a80e20);
+  box-shadow: inset 0 2px 3px #ffffff70;
+}
+
+.placed-Push-Button:active .placed-symbol::before {
+  transform: translateY(3px);
+}
+
+/* =========================================
+   DC MOTOR
+========================================= */
+
+.placed-DC-Motor .placed-symbol {
+  width: 72px;
+  height: 42px;
+  margin-top: 7px;
+  border: 2px solid #87939d;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    #424d59,
+    #b5c0c8 18%,
+    #687681 50%,
+    #d4d9dc 82%,
+    #414c57
+  );
+  box-shadow: inset 0 2px 5px #fff8, 0 4px 8px #0008;
+}
+
+.placed-DC-Motor .placed-symbol::before {
+  content: "";
+  position: absolute;
+  right: -19px;
+  width: 20px;
+  height: 7px;
+  border-radius: 2px;
+  background: linear-gradient(#ddd, #777);
+}
+
+.placed-DC-Motor .placed-symbol::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #3b4650;
+  border-radius: 50%;
+  background: #a9b3bb;
+  transform: translateX(-50%);
+}
+
+/* =========================================
+   TEMPERATURE SENSOR
+========================================= */
+
+.placed-Temperature-Sensor .placed-symbol {
+  width: 43px;
+  height: 40px;
+  margin-top: 6px;
+  border-radius: 45% 45% 12% 12%;
+  background: linear-gradient(90deg, #303b45, #78838b, #26323b);
+  box-shadow: inset 0 2px 5px #ffffff50, 0 4px 8px #0008;
+}
+
+.placed-Temperature-Sensor .placed-symbol::before {
+  content: "";
+  position: absolute;
+  bottom: -23px;
+  left: 7px;
+  width: 3px;
+  height: 25px;
+  background: linear-gradient(90deg, #aaa, #eee, #777);
+  box-shadow: 12px 0 #bbb, 24px 0 #999;
+}
+
+/* =========================================
+   TERMINALS
+========================================= */
+
+.terminal-row {
+  z-index: 8;
+}
+
+.terminal-pin {
+  border: 2px solid #e5e9ed;
+  box-shadow: 0 2px 5px #0009;
+}
+
+/* Component-specific selection */
+
+.placed-Arduino-Uno.component-selected {
+  border-color: #6fc9f5;
+}
+
+.placed-Resistor.component-selected,
+.placed-LED.component-selected,
+.placed-Push-Button.component-selected,
+.placed-DC-Motor.component-selected,
+.placed-Temperature-Sensor.component-selected {
+  background: #61a6ff12;
+}
+
+.breadboard-size-select {
+  background: #111d30;
+  color: #e8eef8;
+  border: 1px solid #34445c;
+  border-radius: 7px;
+  padding: 9px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.breadboard-visual {
+  position: absolute;
+  z-index: 2;
+  background: #e8e9e6;
+  border: 2px solid #b9bdba;
+  border-radius: 9px;
+  padding: 13px;
+  box-shadow:
+    0 5px 12px rgba(0, 0, 0, 0.2),
+    inset 0 0 8px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  user-select: none;
+  overflow: hidden;
+}
+
+.breadboard-visual:active {
+  cursor: grabbing;
+}
+
+.breadboard-mini {
+  width: 300px;
+}
+
+.breadboard-half {
+  width: 440px;
+}
+
+.breadboard-full {
+  width: 760px;
+}
+
+.breadboard-brand {
+  display: flex;
+  justify-content: space-between;
+  color: #69716e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.breadboard-brand span {
+  color: #8b9290;
+}
+
+.breadboard-holes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 3px;
+}
+
+.breadboard-row {
+  display: grid;
+  grid-template-columns: repeat(17, 1fr);
+  gap: 5px;
+}
+
+.breadboard-half .breadboard-row {
+  grid-template-columns: repeat(30, 1fr);
+  gap: 4px;
+}
+
+.breadboard-full .breadboard-row {
+  grid-template-columns: repeat(63, 1fr);
+  gap: 3px;
+}
+
+.breadboard-row span {
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 3px;
+  background: #747b79;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 2px #303633,
+    0 1px 1px rgba(255,255,255,0.8);
+}
+
+.breadboard-gap {
+  height: 13px;
+  background: #d3d5d1;
+  border-top: 1px solid #c1c4c0;
+  border-bottom: 1px solid #c1c4c0;
+  margin: 3px 0;
+}
+
+.breadboard-power-rail {
+  display: grid;
+  grid-template-columns: repeat(17, 1fr);
+  gap: 5px;
+  font-size: 8px;
+  font-weight: bold;
+  text-align: center;
+  padding: 5px 2px;
+}
+
+.breadboard-half .breadboard-power-rail {
+  grid-template-columns: repeat(30, 1fr);
+  gap: 4px;
+}
+
+.breadboard-full .breadboard-power-rail {
+  grid-template-columns: repeat(63, 1fr);
+  gap: 3px;
+}
+
+.rail-red {
+  color: #d93636;
+  border-top: 2px solid #df5555;
+}
+
+.rail-blue {
+  color: #3479d5;
+  border-bottom: 2px solid #4b83d0;
+}
+
+.breadboard-point-count {
+  color: #777e7a;
+  font-size: 9px;
+  text-align: right;
+  margin-top: 7px;
+}
+
+/* FIX: Kabllot të shfaqen mbi breadboard */
+.workspace-canvas {
+  position: relative;
+  isolation: isolate;
+}
+
+.canvas-grid {
+  position: absolute;
+  z-index: 0;
+}
+
+.wire-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.breadboard-visual {
+  z-index: 2;
+}
+
+.placed-component {
+  position: absolute;
+  z-index: 5;
+}
+/* Add these styles to the END of app/editor/editor.css */
+.breadboard-row .breadboard-hole {
+  display: block;
+  width: 100%;
+  min-width: 2px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #747b79;
+  box-shadow: inset 0 1px 2px #303633, 0 1px 1px rgba(255,255,255,.8);
+  cursor: crosshair;
+}
+.breadboard-row .breadboard-hole:hover,
+.breadboard-row .breadboard-hole-active {
+  background: #f0b83f;
+  box-shadow: 0 0 0 2px rgba(240,184,63,.35), inset 0 1px 2px #303633;
+}
+.breadboard-power-rail .breadboard-rail-hole {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: crosshair;
+}
+.breadboard-power-rail .breadboard-rail-hole:hover {
+  border-radius: 4px;
+  background: rgba(255,255,255,.65);
+  outline: 1px solid currentColor;
+}
+/* CircuitLab: components mounted directly into breadboard holes */
+.component-mounted {
+  z-index: 5;
+  width: 88px !important;
+  min-width: 88px !important;
+  height: 35px !important;
+  box-sizing: border-box;
+  padding: 4px 6px !important;
+  pointer-events: auto;
+}
+.component-mounted .terminal-row {
+  position: absolute !important;
+  left: 18px !important;
+  top: 35px !important;
+  display: block !important;
+  width: 1px;
+  height: 1px;
+  margin: 0 !important;
+  z-index: 12;
+}
+.component-mounted .terminal-pin {
+  position: absolute !important;
+  top: 0 !important;
+  margin: 0 !important;
+  transform: translateX(-50%);
+  z-index: 13;
+}
+.placement-instructions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.placement-instructions button {
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.1);
+  color: inherit;
+  border-radius: 6px;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.component-mounted .placed-symbol,
+.component-mounted small {
+  display: none !important;
+}
+.component-mounted strong {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 10px !important;
+}
+/* CircuitLab breadboard coordinate markings */
+.breadboard-row {
+  position: relative;
+}
+.breadboard-row::before {
+  content: attr(data-row-label);
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #596273;
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 700;
+  pointer-events: none;
+}
+.breadboard-hole[data-column-label] {
+  position: relative;
+}
+.breadboard-hole[data-column-label]::after {
+  content: attr(data-column-label);
+  position: absolute;
+  left: 50%;
+  top: -15px;
+  transform: translateX(-50%);
+  color: #596273;
+  font-size: 8px;
+  line-height: 10px;
+  font-weight: 600;
+  pointer-events: none;
+}
+/* CircuitLab workspace + breadboard visual refresh */
+.breadboard-visual {
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 300px;
+  padding: 22px 24px 20px !important;
+  border: 2px solid #aeb9c1 !important;
+  border-radius: 15px !important;
+  background: linear-gradient(145deg, #f8fafb 0%, #e9eef0 48%, #dce3e6 100%) !important;
+  box-shadow: 0 18px 38px #0008, inset 0 2px 3px #fff !important;
+  transform: none !important;
+  z-index: 1;
+  pointer-events: auto !important;
+}
+
+.breadboard-brand {
+  min-height: 30px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #53616c !important;
+  font-size: 10px !important;
+  letter-spacing: 1.5px !important;
+  font-weight: 800 !important;
+}
+
+.breadboard-brand span:first-child {
+  color: #7c8991;
+}
+
+.breadboard-brand span:last-child {
+  font-size: 11px;
+  letter-spacing: 1.3px;
+}
+
+.breadboard-power-rail {
+  min-height: 24px;
+  margin: 8px 0 12px;
+  padding: 2px 0;
+  display: grid;
+  align-items: center;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #e8edef, #d7dfe2);
+  box-shadow: inset 0 1px 2px #9ba6ac55;
+}
+
+.breadboard-power-rail.rail-red {
+  background: linear-gradient(180deg, #f5c5c7, #ed9da2);
+}
+
+.breadboard-power-rail.rail-blue {
+  background: linear-gradient(180deg, #c7d8ef, #9ebce0);
+}
+
+.breadboard-rail-hole {
+  width: 13px;
+  height: 13px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  justify-self: center;
+  border: 1px solid #a4adb2;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, #c5cdd0 28%, #737d82 72%, #50595e 100%);
+  color: #c74b50;
+  font-size: 7px;
+  line-height: 1;
+  box-shadow: inset 0 1px 2px #0007, 0 1px 1px #fff;
+  cursor: crosshair;
+}
+
+.rail-blue .breadboard-rail-hole {
+  color: #356ba9;
+}
+
+.breadboard-holes {
+  display: flex;
+  flex-direction: column;
+  gap: 7px !important;
+  padding: 3px 0;
+}
+
+.breadboard-row {
+  position: relative;
+  display: grid !important;
+  align-items: center;
+  gap: 3px;
+  min-height: 15px;
+}
+
+.breadboard-row::before {
+  left: -17px !important;
+  color: #59666e !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+}
+
+.breadboard-hole {
+  width: 13px;
+  height: 13px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  justify-self: center;
+  border: 1px solid #9ba5aa !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 34% 28%, #f9fbfb 0%, #aeb8bc 25%, #626d72 70%, #485156 100%) !important;
+  box-shadow: inset 0 1px 3px #0009, 0 1px 1px #fff !important;
+  cursor: crosshair;
+}
+
+.breadboard-hole:hover,
+.breadboard-rail-hole:hover {
+  outline: 2px solid #e9a83d;
+  outline-offset: 1px;
+}
+
+.breadboard-hole[data-column-label]::after {
+  top: -19px !important;
+  color: #59666e !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+}
+
+.breadboard-gap {
+  height: 18px !important;
+  margin: 10px 0 !important;
+  border-top: 1px solid #c4cdd1 !important;
+  border-bottom: 1px solid #c4cdd1 !important;
+  background: linear-gradient(180deg, #d5dcdf, #f8faf9, #d5dcdf);
+}
+
+.breadboard-point-count {
+  margin-top: 13px;
+  color: #71808a;
+  font-size: 8px;
+  letter-spacing: .7px;
+  text-align: right;
+}
+
+.wire-color-toolbar {
+  min-height: 58px !important;
+  padding: 9px 16px !important;
+  flex-wrap: wrap;
+  gap: 12px !important;
+  background: #101a2a !important;
+}
+
+.toolbar-simulate-btn {
+  min-height: 36px;
+  margin-left: 8px;
+  padding: 8px 18px !important;
+  border-radius: 7px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .breadboard-visual {
+    max-width: calc(100% - 24px);
+    padding: 18px 18px 16px !important;
+    overflow: visible;
+  }
+
+  .wire-count {
+    margin-left: 0 !important;
+  }
+
+  .toolbar-simulate-btn {
+    margin-left: auto;
+  }
+}
+/* CircuitLab: selectable wires */
+/* Selectable circuit wires */
+.wire-layer {
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wire-group {
+  cursor: pointer;
+  pointer-events: auto;
+  outline: none;
+}
+
+.wire-hit-area {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 18px;
+  stroke-linecap: round;
+  pointer-events: stroke;
+}
+
+.wire-selection-glow {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 11px;
+  stroke-linecap: round;
+  opacity: .72;
+  pointer-events: none;
+}
+
+.wire-group .circuit-wire {
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px #0008);
+  transition: stroke-width .15s ease, filter .15s ease;
+}
+
+.wire-group:hover .circuit-wire,
+.wire-group.wire-selected .circuit-wire {
+  filter: drop-shadow(0 0 4px #ffffffaa) drop-shadow(0 2px 3px #0009);
+}
+
+.delete-wire-btn {
+  min-height: 32px;
+  padding: 6px 11px;
+  border: 1px solid #e36b72;
+  border-radius: 6px;
+  background: #49232c;
+  color: #ffdfe1;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .15s ease, opacity .15s ease;
+}
+
+.delete-wire-btn:hover:not(:disabled) {
+  background: #71303a;
+}
+
+.delete-wire-btn:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .delete-wire-btn {
+    order: 5;
+  }
+}
+
+/* CircuitLab workspace zoom controls */
+.workspace-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border: 1px solid #34445b;
+  border-radius: 8px;
+  background: #111d2e;
+  color: #e8eef8;
+}
+
+.workspace-zoom-controls button {
+  min-width: 28px;
+  height: 27px;
+  padding: 0 7px;
+  border: 1px solid #43536b;
+  border-radius: 5px;
+  background: #1b2a40;
+  color: #f5f8ff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.workspace-zoom-controls button:hover:not(:disabled) {
+  background: #2b4261;
+  border-color: #6d8db9;
+}
+
+.workspace-zoom-controls button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.workspace-zoom-controls span {
+  min-width: 42px;
+  text-align: center;
+  color: #b9c9df;
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.workspace-canvas {
+  overflow: auto !important;
+  position: relative;
+  overscroll-behavior: contain;
+}
+
+.workspace-world {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  transform-origin: top left;
+}
+
+.workspace-world .wire-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .workspace-zoom-controls {
+    order: -1;
+  }
+}
+
+/* =========================================
+   REAL PHYSICAL COMPONENTS ON BREADBOARD
+   ========================================= */
+
+/* Remove the card appearance when mounted */
+.component-mounted {
+  width: 88px !important;
+  min-width: 88px !important;
+  height: 65px !important;
+  min-height: 65px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+/* Hide labels: physical components should speak for themselves */
+.component-mounted > strong,
+.component-mounted > small {
+  display: none !important;
+}
+
+/* Physical component body */
+.component-mounted .placed-symbol {
+  position: absolute !important;
+  display: block !important;
+  left: 50% !important;
+  top: 0 !important;
+  width: 48px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  transform: translateX(-50%);
+  font-size: 0 !important;
+  color: transparent !important;
+  overflow: visible !important;
+  z-index: 6;
+}
+
+/* Hide the original SVG artwork inside mounted components */
+.component-mounted .placed-symbol svg {
+  display: none !important;
+}
+
+/* Metal legs: the terminal buttons remain clickable */
+.component-mounted .terminal-row {
+  left: 18px !important;
+  top: 35px !important;
+  z-index: 12 !important;
+}
+
+.component-mounted .terminal-pin {
+  width: 9px !important;
+  height: 23px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 2px !important;
+  background: linear-gradient(
+    90deg,
+    #727d85,
+    #f0f3f4 45%,
+    #8b969d
+  ) !important;
+  color: transparent !important;
+  box-shadow: 0 1px 2px #0008 !important;
+  transform: translateX(-50%) !important;
+}
+
+.component-mounted .terminal-pin:hover {
+  background: linear-gradient(
+    90deg,
+    #a5b2bb,
+    #ffffff 45%,
+    #a5b2bb
+  ) !important;
+}
+
+/* RESISTOR */
+.component-mounted.placed-Resistor .placed-symbol {
+  width: 38px !important;
+  height: 15px !important;
+  top: 9px !important;
+  border: 1px solid #9d8053;
+  border-radius: 5px;
+  background:
+    linear-gradient(
+      90deg,
+      #754a27 0 10%,
+      transparent 10% 25%,
+      #b83e27 25% 34%,
+      transparent 34% 52%,
+      #d8ae36 52% 61%,
+      transparent 61% 78%,
+      #754a27 78% 88%,
+      transparent 88%
+    ),
+    linear-gradient(180deg, #f5e5bd, #c5a46c 55%, #e8d19a) !important;
+  box-shadow: inset 0 2px 3px #fff9, 0 2px 4px #0007;
+}
+
+/* LED */
+.component-mounted.placed-LED .placed-symbol {
+  width: 18px !important;
+  height: 23px !important;
+  top: 0 !important;
+  border: 2px solid #a92c35;
+  border-radius: 8px 8px 5px 5px;
+  background: radial-gradient(
+    circle at 35% 25%,
+    #ffb7b7,
+    #f34b4b 48%,
+    #8d151d
+  ) !important;
+  box-shadow:
+    inset 0 -4px 5px #5e1119,
+    inset 0 2px 3px #ffffff70,
+    0 2px 5px #0008;
+}
+
+/* PUSH BUTTON */
+.component-mounted.placed-Push-Button .placed-symbol {
+  width: 27px !important;
+  height: 19px !important;
+  top: 3px !important;
+  border: 2px solid #252b32;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #dce0e4, #747e87) !important;
+  box-shadow: 0 3px 4px #0008;
+}
+
+.component-mounted.placed-Push-Button .placed-symbol::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 12px;
+  top: 1px;
+  left: 5px;
+  border: 1px solid #8f1722;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #f65c62, #a80e20);
+}
+
+/* DC MOTOR */
+.component-mounted.placed-DC-Motor .placed-symbol {
+  width: 35px !important;
+  height: 24px !important;
+  top: 2px !important;
+  border: 2px solid #87939d;
+  border-radius: 7px;
+  background: linear-gradient(
+    90deg,
+    #424d59,
+    #b5c0c8 25%,
+    #687681 55%,
+    #d4d9dc 85%,
+    #414c57
+  ) !important;
+  box-shadow: inset 0 2px 4px #fff8, 0 3px 5px #0008;
+}
+
+/* TEMPERATURE SENSOR */
+.component-mounted.placed-Temperature-Sensor .placed-symbol {
+  width: 20px !important;
+  height: 25px !important;
+  top: 0 !important;
+  border-radius: 7px 7px 3px 3px;
+  background: linear-gradient(
+    90deg,
+    #303b45,
+    #a2adb5,
+    #26323b
+  ) !important;
+  box-shadow: inset 0 2px 4px #ffffff50, 0 3px 5px #0008;
+}
+
+/* POTENTIOMETER */
+.component-mounted.placed-Potentiometer .placed-symbol {
+  width: 30px !important;
+  height: 25px !important;
+  top: 0 !important;
+  border: 2px solid #303942;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #555f68, #c2c9ce, #525c65) !important;
+  box-shadow: 0 3px 5px #0008;
+}
+
+/* BUZZER */
+.component-mounted.placed-Buzzer .placed-symbol {
+  width: 25px !important;
+  height: 25px !important;
+  top: 0 !important;
+  border: 2px solid #252d35;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #68737c, #171e25 75%) !important;
+  box-shadow: inset 0 2px 4px #ffffff30, 0 3px 5px #0008;
+}
+
+.component-mounted.placed-Buzzer .placed-symbol::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  left: 7px;
+  top: 7px;
+  border-radius: 50%;
+  background: #111820;
+}
+
+/* SWITCH */
+.component-mounted.placed-Switch .placed-symbol {
+  width: 30px !important;
+  height: 17px !important;
+  top: 4px !important;
+  border: 2px solid #353e47;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #d7dce0, #78838c) !important;
+  box-shadow: 0 3px 5px #0008;
+}
+
+/* Selection without restoring the old card */
+.component-mounted.component-selected {
+  outline: 1px dashed #61a6ff !important;
+  outline-offset: 5px;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* RESTORE RESISTOR TO ITS PREVIOUS APPEARANCE */
+.component-mounted.placed-Resistor .placed-symbol {
+  display: none !important;
+}
+
+.component-mounted.placed-Resistor strong {
+  display: block !important;
+}
+
+/* REALISTIC MOUNTED LED */
+.component-mounted.placed-LED .placed-symbol {
+  display: block !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 0 !important;
+  width: 19px !important;
+  height: 27px !important;
+  margin: 0 !important;
+  transform: translateX(-50%);
+  border: 2px solid #a72b34 !important;
+  border-radius: 9px 9px 5px 5px !important;
+  background:
+    radial-gradient(
+      ellipse at 35% 22%,
+      #ffd0d0 0%,
+      #ff7777 22%,
+      #ed303b 55%,
+      #9b101d 100%
+    ) !important;
+  box-shadow:
+    inset 2px 2px 3px #ffffff80,
+    inset -3px -4px 5px #650b15,
+    0 2px 5px #0009 !important;
+  z-index: 6;
+}
+
+/* LED metal legs */
+.component-mounted.placed-LED .terminal-pin {
+  width: 3px !important;
+  height: 24px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: linear-gradient(
+    90deg,
+    #737d84,
+    #f4f5f5,
+    #858e94
+  ) !important;
+  box-shadow: 0 1px 2px #0008 !important;
+}
+
+/* LED glow during simulation */
+.workspace-canvas:has(.simulation-message)
+.component-mounted.placed-LED .placed-symbol {
+  box-shadow:
+    inset 2px 2px 3px #ffffff80,
+    inset -3px -4px 5px #650b15,
+    0 0 12px 5px #ff3333,
+    0 0 25px 9px #ff252566 !important;
+}
+/* Mounted LED physical appearance */
+.component-mounted.placed-LED {
+  width: 36px !important;
+  height: 76px !important;
+  display: block !important;
+  overflow: visible !important;
+}
+
+.component-mounted.placed-LED .placed-symbol {
+  position: absolute !important;
+  width: 54px !important;
+  height: 76px !important;
+  left: 50% !important;
+  top: -5px !important;
+  transform: translateX(-50%) !important;
+  display: block !important;
+  overflow: visible !important;
+}
+
+.component-mounted.placed-LED strong,
+.component-mounted.placed-LED small {
+  display: none !important;
+}
+/* Mounted LED */
+.component-mounted.placed-LED {
+  width: 36px !important;
+  height: 76px !important;
+  display: block !important;
+  overflow: visible !important;
+}
+
+.component-mounted.placed-LED .placed-symbol {
+  position: absolute !important;
+  width: 54px !important;
+  height: 76px !important;
+  left: 50% !important;
+  top: -5px !important;
+  transform: translateX(-50%) !important;
+  display: block !important;
+  overflow: visible !important;
+}
+
+.component-mounted.placed-LED strong,
+.component-mounted.placed-LED small {
+  display: none !important;
+}
+
+/* Fix component library icons */
+.library-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.library-icon svg {
+  display: block;
+  width: 27px !important;
+  height: 27px !important;
+  max-width: 27px !important;
+  max-height: 27px !important;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.library-icon svg * {
+  vector-effect: non-scaling-stroke;
+}

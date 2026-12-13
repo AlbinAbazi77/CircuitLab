@@ -1,0 +1,387 @@
+
+@import "../introduction-to-electronics/lesson.css";
+
+/* Lesson progress */
+.components-progress {
+  width: 25%;
+}
+
+/* Component photographs */
+.component-image {
+  margin: 25px 0;
+  overflow: hidden;
+  border: 1px solid #29394e;
+  border-radius: 10px;
+  background: #101a2a;
+}
+
+.component-image-frame {
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #f0f2f5;
+}
+
+.component-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.component-image figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  color: #dce7f5;
+  font-size: 11px;
+}
+
+.component-image figcaption span {
+  font-weight: 700;
+}
+
+.component-image figcaption a {
+  color: #70baff;
+  text-decoration: none;
+}
+
+.component-image figcaption a:hover {
+  text-decoration: underline;
+}
+
+/* Component specifications */
+.specification-table {
+  margin-top: 20px;
+  overflow: hidden;
+  border: 1px solid #29394e;
+  border-radius: 9px;
+  background: #101a2a;
+}
+
+.specification-table > div {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 15px;
+  padding: 15px 18px;
+  border-bottom: 1px solid #29394e;
+}
+
+.specification-table > div:last-child {
+  border-bottom: none;
+}
+
+.specification-table strong {
+  color: #dce9f8;
+  font-size: 12px;
+}
+
+.specification-table span {
+  color: #a4b3c7;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Circuit symbols */
+.symbol-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 22px;
+  border: 1px solid #29394e;
+  border-radius: 10px;
+  background: #0d1726;
+}
+
+.symbol-panel svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  overflow: visible;
+}
+
+.symbol-panel svg path {
+  fill: none;
+  stroke: #72bdff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.symbol-panel svg text {
+  fill: #dcecff;
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.symbol-panel > span {
+  color: #8295ae;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Component facts */
+.component-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.component-facts-grid > div {
+  padding: 17px;
+  border: 1px solid #29394e;
+  border-radius: 8px;
+  background: #101a2a;
+}
+
+.component-facts-grid strong {
+  color: #72bdff;
+  font-size: 12px;
+}
+
+.component-facts-grid p {
+  margin: 8px 0 0;
+  color: #a4b3c7;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.component-fact {
+  margin-top: 18px;
+  padding: 17px 19px;
+  border: 1px solid #315579;
+  border-radius: 9px;
+  background: #10243a;
+}
+
+.component-fact > span {
+  color: #72bdff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.component-fact p {
+  margin: 8px 0 0;
+  color: #b5c5d8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Applications */
+.component-applications {
+  margin-top: 20px;
+  border-top: 1px solid #29394e;
+}
+
+.component-applications > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px 5px;
+  border-bottom: 1px solid #29394e;
+}
+
+.component-applications > div > span {
+  color: #62b6ff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.component-applications p {
+  margin: 0;
+  color: #a9b6c8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Switch diagrams */
+.switch-diagram {
+  margin: 17px 0;
+  padding: 18px 10px;
+  border-radius: 7px;
+  background: #0b1421;
+}
+
+.switch-diagram svg {
+  width: 100%;
+  height: auto;
+}
+
+.switch-diagram svg path {
+  fill: none;
+  stroke: #70bdff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.switch-diagram svg circle {
+  fill: #70bdff;
+}
+
+/* Sensor pin labels */
+.sensor-pins {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.sensor-pins > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px 10px;
+  border: 1px solid #30465f;
+  border-radius: 8px;
+  background: #101e30;
+  text-align: center;
+}
+
+.sensor-pins strong {
+  color: #70bdff;
+  font-size: 13px;
+}
+
+.sensor-pins span {
+  color: #9eafc4;
+  font-size: 10px;
+}
+
+.formula-note {
+  margin: 0;
+  color: #a7bfd7;
+  font-size: 12px;
+}
+
+/* Transistor terminals */
+.transistor-terminals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 17px;
+}
+
+.transistor-terminals span {
+  padding: 8px 10px;
+  border: 1px solid #365675;
+  border-radius: 5px;
+  background: #14263b;
+  color: #8ccaff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+/* Mechatronics system flow */
+.system-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 9px;
+  margin-top: 25px;
+}
+
+.system-flow > div {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 11px;
+  border: 1px solid #30465f;
+  border-radius: 8px;
+  background: #101e30;
+}
+
+.system-flow > div > span {
+  color: #65b8ff;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.system-flow strong {
+  display: block;
+  margin-top: 10px;
+  color: #e2edf9;
+  font-size: 12px;
+}
+
+.system-flow p {
+  margin: 8px 0 0;
+  color: #9eafc4;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.system-flow > b {
+  align-self: center;
+  color: #65b8ff;
+  font-size: 18px;
+}
+
+/* Two-card variation */
+.concept-grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+  .system-flow {
+    flex-wrap: wrap;
+  }
+
+  .system-flow > div {
+    flex: 1 1 40%;
+  }
+}
+
+@media (max-width: 700px) {
+  .component-image-frame {
+    height: 210px;
+    padding: 14px;
+  }
+
+  .component-image figcaption {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .specification-table > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 13px 14px;
+  }
+
+  .component-facts-grid,
+  .concept-grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  .sensor-pins {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .system-flow {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .system-flow > div {
+    width: 100%;
+  }
+
+  .system-flow > b {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
+  .transistor-terminals {
+    gap: 5px;
+  }
+}

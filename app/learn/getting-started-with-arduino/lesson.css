@@ -1,0 +1,25 @@
+
+.lesson-component-image {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 24px 0 12px;
+}
+
+.arduino-code {
+  overflow-x: auto;
+  padding: 20px;
+  margin-top: 14px;
+  border-radius: 10px;
+  background: #101827;
+  color: #b9e7d0;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre;
+}
