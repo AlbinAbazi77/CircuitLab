@@ -114,18 +114,14 @@ const ledColorOptions = [
 
 const terminalMap: Record<ComponentType, Terminal[]> = {
   "Arduino Uno": [
-    { id: "5V", label: "5V" },
-    { id: "GND", label: "GND" },
-    { id: "3V3", label: "3.3V" },
-    ...Array.from({ length: 14 }, (_, i) => ({
-      id: `D${i}`,
-      label: `D${i}`,
-    })),
-    ...Array.from({ length: 6 }, (_, i) => ({
-      id: `A${i}`,
-      label: `A${i}`,
-    })),
-  ],
+  { id: "5V", label: "5V" },
+  { id: "GND", label: "GND" },
+  { id: "3V3", label: "3.3V" },
+  { id: "D0", label: "D0" },
+  { id: "D1", label: "D1" },
+  { id: "D2", label: "D2" },
+  { id: "D3", label: "D3" },
+],
   LED: [
     { id: "A", label: "+" },
     { id: "K", label: "−" },
