@@ -136,8 +136,8 @@ export default function Home() {
         </a>
 
         <a href="/editor" className="header-button">
-          Open Workspace <span>↗</span>
-        </a>
+  Open Workspace
+</a>
       </header>
 
       <section className="hero-section">

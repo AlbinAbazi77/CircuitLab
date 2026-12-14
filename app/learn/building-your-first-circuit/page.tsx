@@ -180,8 +180,21 @@ export default function BuildingYourFirstCircuit() {
   return (
     <main className="lesson-page">
       <header className="lesson-topbar">
-        <Link href="/" className="lesson-back">
-          ← CircuitLab
+        <Link href="/" className="brand" aria-label="CircuitLab home">
+          <span className="brand-symbol">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M13 10H27V16H21V24H27V30H13V24H19V16H13V10Z" />
+              <path d="M7 13V27M33 13V27M7 20H13M27 20H33" />
+              <circle cx="7" cy="10" r="2" />
+              <circle cx="7" cy="30" r="2" />
+              <circle cx="33" cy="10" r="2" />
+              <circle cx="33" cy="30" r="2" />
+            </svg>
+          </span>
+
+          <span className="brand-name">
+            Circuit<span>Lab</span>
+          </span>
         </Link>
 
         <span className="lesson-topbar-label">

@@ -109,9 +109,20 @@ export default function IntroductionToElectronics() {
   return (
     <main className="lesson-page">
       <header className="lesson-topbar">
-        <Link href="/" className="lesson-brand">
-          <span className="brand-mark">ϟ</span>
-          <span>CIRCUIT<span className="brand-accent">LAB</span></span>
+        <Link href="/" className="brand" aria-label="CircuitLab home">
+          <span className="brand-symbol">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M13 10H27V16H21V24H27V30H13V24H19V16H13V10Z" />
+              <path d="M7 13V27M33 13V27M7 20H13M27 20H33" />
+              <circle cx="7" cy="10" r="2" />
+              <circle cx="7" cy="30" r="2" />
+              <circle cx="33" cy="10" r="2" />
+              <circle cx="33" cy="30" r="2" />
+            </svg>
+          </span>
+          <span className="brand-name">
+            Circuit<span>Lab</span>
+          </span>
         </Link>
 
         <Link href="/" className="back-link">
@@ -564,7 +575,9 @@ export default function IntroductionToElectronics() {
                 <p>Continue building your electronics knowledge.</p>
               </div>
             </div>
-            <Link href="/">Back to Learning Library <span>→</span></Link>
+            <Link href="/learn/electronic-components">
+              Continue to Next Lesson <span>→</span>
+            </Link>
           </div>
 
           <footer className="lesson-footer">

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./editor.css";
 
 type ComponentType =
@@ -267,13 +267,24 @@ function getEndpointPosition(
   const [section, rowText, columnText] = endpoint.holeId.split(":");
   const column = Number(columnText || 0);
   const row = Number(rowText || 0);
-  const x = board.x + 14 + (column + 0.5) * ((config.width - 28) / config.columns);
-  let y = board.y + 74;
 
-  if (section === "top") y += row * 12;
-  else if (section === "bottom") y += 100 + row * 12;
-  else if (section === "rail-positive") y = board.y + 53;
-  else if (section === "rail-negative") y = board.y + 216;
+  // Match the actual CSS grid: 24px horizontal board padding, 2px border,
+  // and a 3px gap between each breadboard column.
+  const columnGap = 3;
+  const columnWidth =
+    (config.width - columnGap * (config.columns - 1)) / config.columns;
+  const x =
+    board.x + 26 + column * (columnWidth + columnGap) + columnWidth / 2;
+
+  // These offsets follow the rendered breadboard layout in editor.css:
+  // header, red rail, five 15px rows with 7px gaps, center gap,
+  // five lower rows, and the blue power rail.
+  let y = board.y + 122.5;
+
+  if (section === "top") y += row * 22;
+  else if (section === "bottom") y += 147 + row * 22;
+  else if (section === "rail-positive") y = board.y + 88;
+  else if (section === "rail-negative") y = board.y + 388;
 
   return { x, y };
 }
@@ -494,6 +505,8 @@ function simulateCircuit(
 
 export default function EditorPage() {
   const workspaceRef = useRef<HTMLDivElement>(null);
+  const worldRef = useRef<HTMLDivElement>(null);
+  const [renderedWirePositions, setRenderedWirePositions] = useState<Record<string, { x: number; y: number }>>({});
 
   const [items, setItems] = useState<CircuitComponent[]>([]);
   const [wires, setWires] = useState<Wire[]>([]);
@@ -522,6 +535,59 @@ export default function EditorPage() {
 
   const [wireColor, setWireColor] = useState(wireColors[0]);
   const [workspaceZoom, setWorkspaceZoom] = useState(1);
+
+  useEffect(() => {
+    const world = worldRef.current;
+    if (!world) return;
+
+    const worldRect = world.getBoundingClientRect();
+    const scale = workspaceZoom || 1;
+    const nextPositions: Record<string, { x: number; y: number }> = {};
+
+    const centerInWorld = (element: Element | null) => {
+      if (!element) return null;
+      const rect = element.getBoundingClientRect();
+      return {
+        x: (rect.left + rect.width / 2 - worldRect.left) / scale,
+        y: (rect.top + rect.height / 2 - worldRect.top) / scale,
+      };
+    };
+
+    const findTerminal = (componentId: number, terminalId: string) => {
+      const nodes = world.querySelectorAll<HTMLElement>("[data-wire-component-id]");
+      for (const node of Array.from(nodes)) {
+        if (node.dataset.wireComponentId === String(componentId) && node.dataset.wireTerminalId === terminalId) return node;
+      }
+      return null;
+    };
+
+    const findHole = (boardId: number, holeId: string) => {
+      const nodes = world.querySelectorAll<HTMLElement>("[data-wire-board-id]");
+      for (const node of Array.from(nodes)) {
+        if (node.dataset.wireBoardId === String(boardId) && node.dataset.wireHoleId === holeId) return node;
+      }
+      return null;
+    };
+
+    const keyFor = (endpoint: Endpoint) => endpoint.componentId !== undefined
+      ? `component:${endpoint.componentId}:${endpoint.terminalId}`
+      : `board:${endpoint.breadboardId}:${endpoint.holeId}`;
+
+    for (const wire of wires) {
+      const endpoints = [wire.from, wire.to];
+      for (const endpoint of endpoints) {
+        const key = keyFor(endpoint);
+        if (nextPositions[key]) continue;
+        const element = endpoint.componentId !== undefined
+          ? findTerminal(endpoint.componentId, endpoint.terminalId || "")
+          : findHole(endpoint.breadboardId || 0, endpoint.holeId || "");
+        const position = centerInWorld(element);
+        if (position) nextPositions[key] = position;
+      }
+    }
+
+    setRenderedWirePositions(nextPositions);
+  }, [items, wires, breadboards, workspaceZoom]);
 
   const selectedItem = items.find(
     (item) => item.id === selected
@@ -876,6 +942,20 @@ export default function EditorPage() {
     item.type.toLowerCase().includes(search.toLowerCase())
   );
 
+  // Keep the SVG drawing surface in the same coordinate system as the workspace.
+  // The old 100% height depended on a parent with a definite height, but the
+  // workspace world is mostly absolutely positioned and may collapse vertically.
+  const wireLayerWidth = Math.max(
+    1600,
+    ...breadboards.map((board) => board.x + breadboardSizes[board.size].width + 160),
+    ...items.map((item) => item.x + 220)
+  );
+  const wireLayerHeight = Math.max(
+    900,
+    ...breadboards.map((board) => board.y + 420),
+    ...items.map((item) => item.y + 220)
+  );
+
   return (
     <main className="editor-page">
       <header className="editor-header">
@@ -1119,11 +1199,31 @@ export default function EditorPage() {
             }}
           >
             <div className="canvas-grid" />
-            <div className="workspace-world" style={{ zoom: workspaceZoom }}>
-            <svg className="wire-layer">
+            <div className="workspace-world" ref={worldRef} style={{ zoom: workspaceZoom }}>
+            <svg
+              className="wire-layer"
+              width={wireLayerWidth}
+              height={wireLayerHeight}
+              viewBox={`0 0 ${wireLayerWidth} ${wireLayerHeight}`}
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                display: "block",
+                width: `${wireLayerWidth}px`,
+                height: `${wireLayerHeight}px`,
+                overflow: "visible",
+                zIndex: 4,
+                pointerEvents: "none",
+              }}
+            >
               {wires.map((wire) => {
-                const start = getEndpointPosition(wire.from, items, breadboards);
-                const end = getEndpointPosition(wire.to, items, breadboards);
+                const endpointKeyForPosition = (endpoint: Endpoint) => endpoint.componentId !== undefined
+                  ? `component:${endpoint.componentId}:${endpoint.terminalId}`
+                  : `board:${endpoint.breadboardId}:${endpoint.holeId}`;
+                const start = renderedWirePositions[endpointKeyForPosition(wire.from)];
+                const end = renderedWirePositions[endpointKeyForPosition(wire.to)];
+                if (!start || !end) return null;
 
                 if (
                   (wire.from.componentId !== undefined && !items.some((item) => item.id === wire.from.componentId)) ||
@@ -1192,6 +1292,8 @@ export default function EditorPage() {
                         type="button"
                         key={col}
                         className={`breadboard-hole ${firstConnection?.breadboardId === board.id && firstConnection?.holeId === `${group}:${row}:${col}` ? "breadboard-hole-active" : ""}`}
+                        data-wire-board-id={board.id}
+                        data-wire-hole-id={`${group}:${row}:${col}`}
                         data-column-label={group === "top" && row === 0 && (col % 5 === 0 || col === config.columns - 1) ? col + 1 : undefined}
                         title={`${group.toUpperCase()}${"ABCDE"[row]}${col + 1} · ${group} row ${row + 1}, column ${col + 1}`}
                         onClick={(event) => {
@@ -1211,6 +1313,8 @@ export default function EditorPage() {
                     key={`${rail}-${index}`}
                     className="breadboard-rail-hole"
                     title={`${rail} power rail, point ${index + 1}`}
+                    data-wire-board-id={board.id}
+                    data-wire-hole-id={`rail-${rail}:0:${index}`}
                     onClick={(event) => {
                       event.stopPropagation();
                       connectBreadboardHole(board.id, `rail-${rail}:${0}:${index}`);
@@ -1285,7 +1389,7 @@ export default function EditorPage() {
                 ? breadboards.find((board) => board.id === item.mount?.boardId)
                 : null;
               const mountedPitch = mountedBoard
-                ? (breadboardSizes[mountedBoard.size].width - 28) / breadboardSizes[mountedBoard.size].columns
+                ? (breadboardSizes[mountedBoard.size].width + 3) / breadboardSizes[mountedBoard.size].columns
                 : 19;
 
               return (
@@ -1355,6 +1459,8 @@ export default function EditorPage() {
                           className={`terminal-pin ${
                             active ? "terminal-active" : ""
                           }`}
+                          data-wire-component-id={item.id}
+                          data-wire-terminal-id={terminal.id}
                           title={`${item.type} - ${terminal.label}`}
                           onClick={(event) => {
                             event.stopPropagation();
@@ -1455,19 +1561,19 @@ export default function EditorPage() {
               {wires.length} connection(s)
             </span>
 
-            <button
-              type="button"
-              className={simulation ? "stop-btn toolbar-simulate-btn" : "simulate-btn toolbar-simulate-btn"}
-              onClick={() => {
-                if (simulation) {
-                  setSimulation(false);
-                } else {
-                  runSimulation();
-                }
-              }}
-            >
-              {simulation ? "■ Stop Simulation" : "▶ Run Simulation"}
-            </button>
+           <button
+  type="button"
+  className={simulation ? "stop-btn toolbar-simulate-btn" : "simulate-btn toolbar-simulate-btn"}
+  onClick={() => {
+    if (simulation) {
+      setSimulation(false);
+    } else {
+      runSimulation();
+    }
+  }}
+>
+  {simulation ? "Stop Simulation" : "Run Simulation"}
+</button>
           </div>
 
           {simulationResult && (
